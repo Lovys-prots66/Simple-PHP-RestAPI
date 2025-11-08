@@ -46,25 +46,35 @@ class GET extends Connection{
         $rows = $this->getAll();
 
         foreach($rows as $row){
-            $data[] = [
-                'id' => $row['author_id'],
-                'name' => $row['name'],
-                'email' => $row['email'],
-                'birthday' => $row['birthdate'],
-                'address' => $row['adress'],
-                'added_at' => $row['author_added_at'],
-                'posts' => [
-                    'id' => $row["post_id"],
-                    'content' => html_entity_decode($row["text"]),
-                    'added_at' => $row["post_added_at"],
-                    'category' => $row['category'],
-                    'statistics' => [
-                        'likes' => $row["likes"],
-                        'dislikes' => $row["dislikes"]
-                    ]
+
+            $aid = (int)($row["author_id"] ?? 0);
+
+            if($aid === 0){
+                continue;
+            }
+
+            if(!isset($data[$aid])){
+                $data[$aid] = [
+                    'id' => $aid,
+                    'name' => $row['name'],
+                    'email' => $row['email'],
+                    'birthday' => $row['birthdate'],
+                    'address' => $row['adress'],
+                    'added_at' => $row['author_added_at'],
+                    'posts' => []
+                ];
+            }
+
+            $data[$aid]['posts'][] = [
+                'id' => $row["post_id"],
+                'content' => html_entity_decode($row["text"]),
+                'added_at' => $row["post_added_at"],
+                'category' => $row['category'],
+                'statistics' => [
+                    'likes' => $row["likes"],
+                    'dislikes' => $row["dislikes"]
                 ]
             ];
-
         }
 
         print_r(json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
