@@ -17,9 +17,9 @@ try{
     $dbName = $stmt->fetchColumn();
 
     $data = new GET();
-    $allData = $data->getAll();
+    // $allData = $data->for;
     echo '<pre>';
-    var_dump($allData);
+    $data->formattedData();
     echo '</pre>';
     echo "Connected to database: " . $dbName;
 }catch(Exception $e){
